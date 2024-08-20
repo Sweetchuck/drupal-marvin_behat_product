@@ -5,6 +5,7 @@
     "license": "GPL-3.0-or-later",
     "keywords": [
         "drupal",
+        "drupal-11",
         "drush"
     ],
     "homepage": "https://drupal.org/project/marvin_behat_product",
@@ -18,12 +19,12 @@
         "sort-packages": true
     },
     "require": {
-        "php": ">=8.2",
-        "consolidation/robo": "^4.0",
-        "drupal/marvin_behat": "2.x-dev",
-        "drupal/marvin_product": "3.x-dev",
-        "sweetchuck/robo-git": "3.x-dev",
-        "symfony/filesystem": "^6.0"
+        "php": ">=8.3",
+        "consolidation/robo": "^5.0",
+        "drupal/marvin_behat": "3.x-dev",
+        "drupal/marvin_product": "4.x-dev",
+        "sweetchuck/robo-git": "4.x-dev",
+        "symfony/filesystem": "^6.0 || ^7.0"
     },
     "require-dev": {
         "behat/mink": "^1.10",
@@ -38,7 +39,7 @@
         "weitzman/drupal-test-traits": "^2.1"
     },
     "suggest": {
-        "drush/drush": "^12.0"
+        "drush/drush": "^13.0"
     },
     "autoload": {
         "psr-4": {
