@@ -50,14 +50,14 @@ class OnboardingCommands extends CommandsBase {
     $taskForEach = $this->taskForEach();
 
     return [
-      'marvin_behat_product.collect_behat_yml' => [
+      'Find-BehatYml.marvin_behat_product' => [
         'weight' => 110,
         'task' => $this
           ->taskGitListFiles()
           ->setPaths(['behat.yml', '*/behat.yml'])
           ->setAssetNamePrefix('marvin_behat_product.'),
       ],
-      'marvin_behat_product.create_behat_RTE_yml' => [
+      'Create-RteSpecificBehatYml.marvin_behat_product' => [
         'weight' => 111,
         'task' => $taskForEach
           ->deferTaskConfiguration('setIterable', 'marvin_behat_product.files')

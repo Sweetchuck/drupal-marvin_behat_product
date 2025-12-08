@@ -6,7 +6,7 @@ namespace Drush\Commands\marvin_behat_product;
 
 use Consolidation\AnnotatedCommand\Hooks\HookManager;
 use Drupal\marvin\ComposerInfo;
-use Drupal\marvin\Robo\SymlinkUpsertTaskLoader;
+use Drupal\marvin\Robo\SymlinkTaskTrait;
 use Drush\Attributes as CLI;
 use Drush\Commands\marvin\CommandsBase;
 use Robo\Collection\CollectionBuilder;
@@ -19,7 +19,7 @@ use Symfony\Component\Filesystem\Path;
 class RuntimeEnvironmentCommands extends CommandsBase {
 
   use GitTaskLoader;
-  use SymlinkUpsertTaskLoader;
+  use SymlinkTaskTrait;
 
   protected Filesystem $fs;
 
@@ -58,7 +58,7 @@ class RuntimeEnvironmentCommands extends CommandsBase {
     $taskForEach = $this->taskForEach();
 
     return [
-      'marvin_behat_product.behat_yml.collect' => [
+      'Find-BehatYml.marvin_behat_product' => [
         'weight' => 110,
         'task' => $this
           // @todo DRY \Drush\Commands\marvin_behat_product\BehatCommands::getTaskBehatConfigFinder.
@@ -66,7 +66,7 @@ class RuntimeEnvironmentCommands extends CommandsBase {
           ->setPaths(['behat.yml', '*/behat.yml'])
           ->setAssetNamePrefix('marvin_behat_product.'),
       ],
-      'marvin_behat_product.behat_local_yml.symlink_update' => [
+      'Upsert-BehatLocalYmlSymlink.marvin_behat_product' => [
         'weight' => 111,
         'task' => $taskForEach
           ->deferTaskConfiguration('setIterable', 'marvin_behat_product.files')
@@ -78,7 +78,7 @@ class RuntimeEnvironmentCommands extends CommandsBase {
 
             $builder->addTask(
               $this
-                ->taskMarvinSymlinkUpsert()
+                ->taskMarvinUpsertSymlink()
                 ->setActionOnSourceNotExists('delete')
                 ->setSymlinkName("$behatDir/behat.local.yml")
                 ->setSymlinkSrc("$behatDir/behat.{$runtimeEnvironment['id']}.yml")
